@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cipher Domino</title>
+<meta name="claude:search" content="Alat enkripsi dan dekripsi teks dengan kunci urutan kartu domino. Pengguna memilih kartu dari 28 kartu, mengetik teks, dan melihat hasil langsung beserta tabel langkah per huruf dengan kode ASCII. Mirip sandi Vigenere.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="bgart" viewBox="0 0 900 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g transform="translate(80 130) rotate(-18)"><rect width="200" height="100" rx="14"/><line x1="100" y1="0" x2="100" y2="100"/><circle cx="25" cy="25" r="6"/><circle cx="50" cy="50" r="6"/><circle cx="75" cy="75" r="6"/><circle cx="125" cy="25" r="6"/><circle cx="175" cy="25" r="6"/><circle cx="150" cy="50" r="6"/><circle cx="125" cy="75" r="6"/><circle cx="175" cy="75" r="6"/></g>
+<g transform="translate(580 70) rotate(14)"><rect width="200" height="100" rx="14"/><line x1="100" y1="0" x2="100" y2="100"/><circle cx="25" cy="25" r="6"/><circle cx="25" cy="50" r="6"/><circle cx="25" cy="75" r="6"/><circle cx="75" cy="25" r="6"/><circle cx="75" cy="50" r="6"/><circle cx="75" cy="75" r="6"/><circle cx="125" cy="25" r="6"/><circle cx="175" cy="75" r="6"/></g>
+<g transform="translate(260 600) rotate(-8)"><rect width="200" height="100" rx="14"/><line x1="100" y1="0" x2="100" y2="100"/><circle cx="25" cy="25" r="6"/><circle cx="75" cy="25" r="6"/><circle cx="25" cy="75" r="6"/><circle cx="75" cy="75" r="6"/><circle cx="150" cy="50" r="6"/></g>
+<g transform="translate(640 650) rotate(22)"><rect width="200" height="100" rx="14"/><line x1="100" y1="0" x2="100" y2="100"/><circle cx="125" cy="25" r="6"/><circle cx="150" cy="50" r="6"/><circle cx="175" cy="75" r="6"/></g>
+</svg>
+<main>
+  <h1>Cipher<br>Domino</h1>
+  <p class="lead">Satu kartu domino memberi dua angka. Urutan kartu itu jadi kunci yang menggeser setiap huruf pesanmu.</p>
+
+  <section>
+    <h2>Kunci</h2>
+    <p class="sub">Tap kartu di bawah untuk menambah ke urutan. Tap kartu di urutan untuk menghapusnya.</p>
+    <div class="seq" id="seq" aria-live="polite"></div>
+    <p class="digits" id="digits"></p>
+    <div class="pal" id="pal"></div>
+    <div class="row" style="margin-top:0"><button class="chip" id="acak">Acak 28 kartu</button><button class="chip ghost" id="kosong">Kosongkan</button></div>
+  </section>
+
+  <section>
+    <h2>Pesan</h2>
+    <div class="mode" role="group" aria-label="Mode">
+      <button id="mEnk" class="act" aria-pressed="true">Enkripsi</button>
+      <button id="mDek" aria-pressed="false">Dekripsi</button>
+    </div>
+    <textarea id="teks" spellcheck="false" aria-label="Teks masukan">halo</textarea>
+    <p class="msg" id="msg" role="alert"></p>
+    <div class="out" id="hasil" aria-live="polite"></div>
+    <div class="row"><button class="chip" id="salin">Salin hasil</button><button class="chip ghost" id="balik">Pakai hasil sebagai masukan</button></div>
+    <p class="note" id="info"></p>
+  </section>
+
+  <section>
+    <h2>Langkah per huruf</h2>
+    <p class="sub">Tap satu kolom untuk menyalakan sisi kartu yang dipakai huruf itu.</p>
+    <p class="rumus" id="rumus"></p>
+    <div class="scroll"><table><tbody id="tb"></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Cara kerja</h2>
+    <ol>
+      <li>Setiap kartu dipecah jadi dua angka, yaitu jumlah titik tiap sisi. Semua angka disambung berurutan jadi deret kunci.</li>
+      <li>Setiap huruf diubah ke kode ASCII, lalu dikurangi 32 supaya jadi nomor 0 sampai 94. Spasi bernomor 0.</li>
+      <li>Nomor huruf ditambah angka kunci, lalu diambil sisa bagi 95. Kalau pesan lebih panjang dari deret kunci, deret diulang dari awal.</li>
+      <li>Nomor hasil ditambah 32 dan diubah kembali jadi karakter. Dekripsi melakukan kebalikannya: nomor dikurangi angka kunci.</li>
+    </ol>
+    <div class="formula">Enkripsi: C = (P + K) mod 95<br>Dekripsi: P = (C - K + 95) mod 95<br>P = ASCII - 32</div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

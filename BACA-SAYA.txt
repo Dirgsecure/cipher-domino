@@ -1,0 +1,11 @@
+Cipher Domino
+
+Cara membuka:
+1. Klik dua kali index.html (otomatis terbuka di browser), atau
+2. Buka terminal di folder ini lalu jalankan: python -m http.server 8000
+   kemudian buka http://localhost:8000
+
+Isi folder:
+- index.html : kerangka halaman
+- style.css  : tampilan (warna ada di bagian :root paling atas)
+- script.js  : logika cipher (fungsi compute)
